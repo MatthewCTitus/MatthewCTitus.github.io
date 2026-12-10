@@ -1,0 +1,356 @@
+/* =========================================================
+   THEME — change the whole site's look from here
+   ========================================================= */
+:root {
+  --bg: #0b1016;
+  --bg-alt: #111821;
+  --card: #151e29;
+  --border: #233042;
+  --text: #dbe4ee;
+  --muted: #8a9bb0;
+  --accent: #3ddc97;        /* main highlight colour */
+  --accent-dim: rgba(61, 220, 151, 0.12);
+  --warn: #f5b942;          /* used for "in progress" badges */
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --radius: 10px;
+  --max-width: 1080px;
+  --gap: 1.25rem;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1rem; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section { padding: 4rem 0; }
+.section--alt { background: var(--bg-alt); }
+
+.section-title { margin-bottom: 0.25rem; }
+.section-intro { color: var(--muted); margin-bottom: 2rem; max-width: 60ch; }
+
+.mono { font-family: var(--font-mono); }
+.accent { color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Small "> label" above headings */
+.eyebrow {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.eyebrow::before { content: "> "; }
+
+/* =========================================================
+   HEADER / NAV
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 16, 22, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+@media (max-width: 480px) {
+  .nav-links { gap: 0.9rem; }
+  .nav-links a { font-size: 0.9rem; }
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.logo span { color: var(--accent); }
+.logo:hover { text-decoration: none; }
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { text-decoration: none; }
+
+.btn--primary { background: var(--accent); color: var(--bg); }
+.btn--primary:hover { background: transparent; color: var(--accent); }
+
+.btn--ghost { color: var(--accent); }
+.btn--ghost:hover { background: var(--accent-dim); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero { padding: 6rem 0 5rem; }
+.hero p { color: var(--muted); font-size: 1.15rem; max-width: 55ch; }
+
+.page-hero { padding: 4rem 0 2rem; }
+.page-hero p { color: var(--muted); max-width: 60ch; }
+
+/* =========================================================
+   GRID — auto-fits any number of cards, no edits needed
+   ========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--gap);
+}
+
+/* =========================================================
+   CARD (base for certs, services, skills, etc.)
+   ========================================================= */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card > :last-child { margin-bottom: 0; }
+
+.card-icon {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-dim);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Cert card ---------- */
+.cert-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.cert-link { margin-top: auto; font-size: 0.9rem; }
+
+/* ---------- Badges ---------- */
+.badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+  border: 1px solid currentColor;
+}
+.badge--earned { color: var(--accent); }
+.badge--progress { color: var(--warn); }
+
+/* ---------- Service card ---------- */
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.service-list li {
+  padding-left: 1.2rem;
+  position: relative;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+.service-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* =========================================================
+   ABOUT LAYOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 800px) {
+  .about-grid { grid-template-columns: 260px 1fr; }
+}
+
+.avatar {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  object-fit: cover;
+}
+
+/* Skills shown as tags */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.tags li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* Timeline (education / experience) */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+.timeline li { position: relative; padding: 0 0 1.75rem 1.5rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline .when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.timeline p { color: var(--muted); margin: 0.25rem 0 0; }
+
+/* =========================================================
+   STEPS (how I work)
+   ========================================================= */
+.steps { counter-reset: step; }
+.steps .card::before {
+  counter-increment: step;
+  content: "0" counter(step);
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* =========================================================
+   CTA BANNER
+   ========================================================= */
+.cta {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 1.5rem;
+}
+.cta p { color: var(--muted); max-width: 50ch; margin: 0 auto; }
+.cta .btn-row { justify-content: center; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer-links { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
