@@ -3,84 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name | Cybersecurity Consulting & Automation</title>
-  <meta name="description" content="Freelance cybersecurity consulting and automation. Security reviews, hardening, and scripts that save you time.">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Matthew Titus — cybersecurity, automation and programming portfolio.">
+  <title>Matthew Titus | Cybersecurity & Technology</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-data.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- HEADER: copy this same block onto every page, move aria-current to the active link -->
   <header class="site-header">
-    <nav class="container nav" aria-label="Main">
-      <a href="index.html" class="logo">your<span>name</span>_</a>
-      <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <a class="brand" href="index.html">Matthew<span>Titus</span></a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a class="nav-cta" href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">cybersecurity &amp; automation</span>
-        <h1>Secure systems.<br><span class="accent">Less manual work.</span></h1>
-        <p>I help small businesses and individuals find their security gaps, fix them, and automate the repetitive tasks that eat up their week.</p>
-        <div class="btn-row">
-          <a href="services.html" class="btn btn--primary">View services</a>
-          <a href="about.html" class="btn btn--ghost">About me</a>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">CYBERSECURITY · AUTOMATION · PROGRAMMING</p>
+        <h1>Building practical skills. <span>Solving real problems.</span></h1>
+        <p class="lead" id="intro"></p>
+        <div class="actions">
+          <a class="button primary" href="projects.html">Explore my projects</a>
+          <a class="button secondary" href="#qualifications">View qualifications</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="status-dot"></div>
+        <p class="card-label">FOCUS AREAS</p>
+        <ul>
+          <li>Cybersecurity & security operations</li>
+          <li>Python and automation</li>
+          <li>Web development</li>
+          <li>Networking and cloud security</li>
+        </ul>
+        <p class="small-note">A growing portfolio of practical work and learning.</p>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">ABOUT ME</p>
+        <h2>A practical, curious approach to technology.</h2>
+      </div>
+      <div class="about-grid">
+        <p id="aboutText" class="about-copy"></p>
+        <div class="info-panel">
+          <p class="card-label">WHAT I BRING</p>
+          <div class="skill-tags" id="strengths"></div>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt">
-      <div class="container">
-        <span class="eyebrow">what I do</span>
-        <h2 class="section-title">Two things, done properly</h2>
-        <p class="section-intro">A quick look. Full details are on the services page.</p>
-        <div class="grid">
-          <article class="card">
-            <div class="card-icon">#</div>
-            <h3>Cybersecurity Consulting</h3>
-            <p>Security posture reviews, Microsoft 365 hardening, identity and access checks, and practical advice you can actually act on.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">&gt;_</div>
-            <h3>Automation</h3>
-            <p>Scripts and workflows that handle repetitive IT and security tasks, so they get done every time without anyone remembering to do them.</p>
-          </article>
+    <section class="section section-muted" id="qualifications">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">CREDENTIALS & LEARNING</p>
+          <h2>Qualifications</h2>
+          <p class="section-intro">Certifications and relevant learning. Add new credentials in one place as you progress.</p>
         </div>
+        <div class="credential-grid" id="credentials"></div>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="cta">
-          <span class="eyebrow">get in touch</span>
-          <h2>Have something in mind?</h2>
-          <p>Tell me what you're working with and I'll let you know how I can help. No obligation.</p>
-          <div class="btn-row">
-            <a href="mailto:you@example.com" class="btn btn--primary">Email me</a>
-            <a href="https://www.linkedin.com/in/your-profile" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
+    <section class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">TECHNICAL TOOLKIT</p>
+        <h2>Areas I work with</h2>
+      </div>
+      <div class="toolkit-grid" id="toolkit"></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2>Have an opportunity or a project in mind?</h2>
+          <p>I'm open to discussing entry-level opportunities, collaboration and interesting technical work.</p>
         </div>
+        <a class="button light" id="emailLink" href="mailto:your-email@example.com">Get in touch <span>↗</span></a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER: same on every page -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Your Name</span>
-      <ul class="footer-links">
-        <li><a href="mailto:you@example.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
+  <footer class="site-footer wrap">
+    <span>© <span id="year"></span> Matthew Titus</span>
+    <span>Built to grow as I do.</span>
   </footer>
-
 </body>
 </html>
